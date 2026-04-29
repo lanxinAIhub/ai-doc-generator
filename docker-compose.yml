@@ -1,0 +1,39 @@
+services:
+  ai-docgen:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./config:/app/config
+    env_file:
+      - .env
+    environment:
+      - AIDOCS_LLM__PROVIDER=${AIDOCS_LLM__PROVIDER:-openai}
+      - AIDOCS_LLM__MODEL=${AIDOCS_LLM__MODEL:-gpt-4o}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Optional: Local Ollama service for self-hosted LLM
+  # Uncomment if you want to run models locally
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: all
+  #             capabilities: [gpu]
+
+# volumes:
+#   ollama_data:

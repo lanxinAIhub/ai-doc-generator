@@ -1,0 +1,815 @@
+# AI Doc Generator - Default English Prompts
+# All agents English base templates
+
+prompts:
+  docs_agent: "Based on the following design documents, write a Low Level Design Document\
+    \ (LLD).\n\n{% if hld %}\nHigh Level Design (HLD) Summary:\n{{hld[:4000]}}{% if\
+    \ hld|length > 4000 %}...[truncated]{% endif %}\n{% endif %}\n\n{% if fsd %}\n\
+    Functional Specification (FSD) Summary:\n{{fsd[:4000]}}{% if fsd|length > 4000\
+    \ %}...[truncated]{% endif %}\n{% endif %}\n\n---\n\n# AINC-05-LLD Low Level Design\
+    \ Document\n\n**Document ID**: AINC-05-LLD\n**Version**: V1.0\n**Date**: {{date}}\n\
+    **Project Name**: {{project_name}}\n**Document Status**: Draft\n\n## 1. Introduction\n\
+    \n### 1.1 Purpose\nThe purpose and scope of this document.\n\n### 1.2 Terminology\n\
+    Abbreviations and term definitions.\n\n## 2. System Environment\n\n### 2.1 Runtime\
+    \ Environment\nOperating system, middleware, and other environment requirements.\n\
+    \n### 2.2 Development Environment\nDevelopment tools, SDK versions, etc.\n\n###\
+    \ 2.3 Third-Party Dependencies\nThird-party libraries introduced and their versions.\n\
+    \n## 3. Project Structure\n\n### 3.1 Directory Structure\nCode directory organization.\n\
+    \n### 3.2 Module Division\nCode modules and their responsibilities.\n\n## 4. Class\
+    \ and Interface Design\n\n### 4.1 Core Class Diagram\nCore class design and relationships.\n\
+    \n### 4.2 Detailed Class Design\n\n**Class Name**: [Class name]\n**Responsibility**:\
+    \ [What the class does]\n**Dependencies**: [Dependent classes/modules]\n**Public\
+    \ Methods**:\n\n| Method Name | Parameters | Return Value | Description |\n|-------------|------------|--------------|-------------|\n\
+    | method1 | (param: type) | returnType | Description |\n\n## 5. Detailed Database\
+    \ Design\n\n### 5.1 Table Structure\n\n**Table Name**: [Table name]\n**Description**:\
+    \ [What the table does]\n\n| Field Name | Type | Constraints | Description |\n\
+    |------------|------|-------------|-------------|\n| id | BIGINT | PK, AUTO_INCREMENT\
+    \ | Primary key |\n| field1 | VARCHAR(255) | NOT NULL | Field description |\n\n\
+    ### 5.2 SQL Scripts\nDDL statements and initial scripts.\n\n## 6. Detailed Interface\
+    \ Design\n\n### 6.1 Interface Definition\n\n**Endpoint**: [API path]\n**Method**:\
+    \ GET/POST/PUT/DELETE\n**Description**: [What the interface does]\n**Request Parameters**:\n\
+    \n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n\
+    | param1 | string | Yes | Description |\n\n**Response Example**:\n\n```json\n\
+    {\n  \"code\": 0,\n  \"data\": {}\n}\n```\n\n## 7. Error Handling\n\n### 7.1 Error\
+    \ Classification\nCustom exception types and error code definitions.\n\n### 7.2\
+    \ Error Handling Strategy\nError handling approach for each layer.\n\n## 8. Configuration\
+    \ Design\n\n### 8.1 Configuration Files\nList of configuration files and their\
+    \ descriptions.\n\n### 8.2 Environment Variables\nList of environment variables\
+    \ and their purposes.\n\n## 9. Testing Strategy\n\n### 9.1 Unit Testing\nScope\
+    \ and requirements for unit testing.\n\n### 9.2 Integration Testing\nIntegration\
+    \ testing scenarios.\n\n**Document Completion Date**: {{date}}\n{% if preparation_unit\
+    \ %}\n**Document Preparation Unit**: {{preparation_unit}}\n{% endif %}\n"
+  prd_generator: 'Based on the following User Requirement Specification (URS), write
+    a Product Requirement Document (PRD).
+
+
+    {% if urs %}
+
+    User Requirement Specification (URS):
+
+    {{urs}}
+
+    {% endif %}
+
+
+    {% if idea %}
+
+    Original Product Idea: {{idea}}
+
+    {% endif %}
+
+
+    ---
+
+
+    # AINC-02-PRD Product Requirement Document
+
+
+    **Document ID**: AINC-02-PRD
+
+    **Version**: V1.0
+
+    **Date**: {{date}}
+
+    **Project Name**: {{project_name}}
+
+    **Document Status**: Draft
+
+    **Based on URS**: AINC-01-URS
+
+
+    ## 1. Product Overview
+
+
+    ### 1.1 Product Vision
+
+    Describe the product''s core value and objectives in concise, compelling terms.
+
+
+    ### 1.2 Target Users
+
+    Define the target user groups and their characteristics.
+
+
+    ### 1.3 Requirements Background
+
+    Explain the source of requirements, their importance, and business value.
+
+
+    ## 2. Product Roadmap
+
+
+    ### 2.1 Version Planning
+
+    Plan product iterations and core deliverables for each version.
+
+
+    ### 2.2 MVP Definition
+
+    Define the minimum viable product scope.
+
+
+    ## 3. Functional Requirements
+
+
+    ### 3.1 Feature List
+
+    List all features grouped by priority (P0/P1/P2).
+
+
+    ### 3.2 Detailed Feature Descriptions
+
+    For each core feature: overview, user stories, functional flow, business rules,
+    boundary conditions.
+
+
+    **Feature ID**: PRD-FUNC-001
+
+    **Feature Name**: [Name]
+
+    **Priority**: P0
+
+    **Description**: [What it does]
+
+    **User Story**: As a [role], I want [feature] so that [benefit].
+
+    **Business Flow**: [User journey description]
+
+    **Business Rules**: [Key rules]
+
+    **Acceptance Criteria**: [Testable conditions]
+
+
+    ## 4. User Interaction Design
+
+
+    ### 4.1 Information Architecture
+
+    Describe the product''s information structure and navigation.
+
+
+    ### 4.2 Page List
+
+    List all pages and their core functions.
+
+
+    ### 4.3 Key Interaction Flows
+
+    Describe core user interaction steps in text.
+
+
+    ## 5. Interface Requirements
+
+
+    ### 5.1 External Interfaces
+
+    Interface requirements for interaction with external systems.
+
+
+    ### 5.2 Internal Interfaces
+
+    Interface contracts between system modules.
+
+
+    ### 5.3 Data Exchange Format
+
+    JSON/XML and other data format specifications.
+
+
+    ## 6. Data Requirements
+
+
+    ### 6.1 Data Persistence
+
+    Core data entities requiring persistent storage.
+
+
+    ### 6.2 Data Import/Export
+
+    Batch import/export requirements.
+
+
+    ## 7. Performance Requirements
+
+
+    {% if project_name %}
+
+    Specific performance metrics for {{project_name}}.
+
+    {% else %}
+
+    System performance requirements.
+
+    {% endif %}
+
+
+    ## 8. Risks and Dependencies
+
+
+    ### 8.1 Project Risks
+
+    Identify potential risks and mitigation measures.
+
+
+    ### 8.2 External Dependencies
+
+    External systems, teams, or technologies on which the project depends.
+
+
+    **Document Completion Date**: {{date}}
+
+    {% if preparation_unit %}
+
+    **Document Preparation Unit**: {{preparation_unit}}
+
+    {% endif %}
+
+    '
+  requirement_analyzer: 'Based on the following product idea, write a User Requirement
+    Specification (URS).
+
+
+    {% if idea %}
+
+    Product Idea: {{idea}}
+
+    {% endif %}
+
+
+    {% if rag_context %}
+
+    Reference Materials:
+
+    {{rag_context}}
+
+    {% endif %}
+
+
+    {% if incremental_idea %}
+
+    Additional/Changed Requirements: {{incremental_idea}}
+
+    {% endif %}
+
+
+    ---
+
+
+    # AINC-01-URS User Requirement Specification
+
+
+    **Document ID**: AINC-01-URS
+
+    **Version**: V1.0
+
+    **Date**: {{date}}
+
+    **Project Name**: {{project_name}}
+
+    **Document Status**: Draft
+
+    **Traceability**: -
+
+
+    ## 1. Project Overview
+
+
+    ### 1.1 Background
+
+    Describe why this project is being initiated, current business pain points, existing
+    problems, and why this system needs to be built.
+
+
+    ### 1.2 Industry Context and Positioning
+
+    Analyze industry pain points and introduce the project''s positioning and differentiated
+    value.
+
+
+    ### 1.3 Project Objectives
+
+    Describe the core objectives using SMART principles, including metrics and target
+    values.
+
+
+    ### 1.4 Terminology
+
+    Define key terms used in this document.
+
+
+    ## 2. Stakeholder Analysis
+
+
+    ### 2.1 Stakeholder Identification
+
+    List all stakeholders with their roles, departments, influence level, and concerns.
+
+
+    ### 2.2 Stakeholder Expectations
+
+    Analyze each stakeholder''s core expectations and concerns.
+
+
+    ## 3. Scope Definition
+
+
+    ### 3.1 Functional Scope
+
+    List the core modules included in the system and their priorities.
+
+
+    ### 3.2 Out of Scope
+
+    Clearly define system boundaries and exclude content not part of this phase.
+
+
+    ### 3.3 Core Data Objects
+
+    Define the core business entities managed by the system and their main attributes.
+
+
+    ## 4. Business Requirements
+
+
+    Describe business functional requirements by module, each including: functional
+    description, business rules, data constraints, and interface requirements.
+
+
+    ### 4.1 [Module Name]
+
+    **Description**: What problem this module solves.
+
+    **Business Rules**: Key business logic and constraints.
+
+    **Acceptance Criteria**: Testable completion conditions.
+
+
+    ## 5. Non-Functional Requirements
+
+
+    ### 5.1 Performance Requirements
+
+    Response time, concurrency, data throughput, and other metric requirements.
+
+
+    ### 5.2 Reliability Requirements
+
+    Availability, backup and recovery, fault handling requirements.
+
+
+    ### 5.3 Security Requirements
+
+    Authentication and authorization, data security, audit trail requirements.
+
+
+    ### 5.4 Usability Requirements
+
+    Operational convenience, help and support, responsive design requirements.
+
+
+    ## 6. Constraints and Assumptions
+
+
+    ### 6.1 Assumptions
+
+    List prerequisites for project execution.
+
+
+    ### 6.2 Constraints
+
+    Time constraints, resource constraints, technical constraints, etc.
+
+
+    ## 7. Acceptance Criteria
+
+
+    ### 7.1 Functional Acceptance Criteria
+
+    Testable functional acceptance conditions.
+
+
+    ### 7.2 Performance Acceptance Criteria
+
+    Testable performance metrics.
+
+
+    ### 7.3 Acceptance Process
+
+    Describe the UAT and other acceptance processes.
+
+
+    {% if urs %}
+
+    ---
+
+    ## 8. Previous Version Reference
+
+    Previous version summary: {{urs[:3000]}}{% if urs|length > 3000 %}...[truncated]{%
+    endif %}
+
+    {% endif %}
+
+
+    **Document Completion Date**: {{date}}
+
+    {% if preparation_unit %}
+
+    **Document Preparation Unit**: {{preparation_unit}}
+
+    {% endif %}
+
+
+
+    <!-- TEST MARKER -->
+
+
+    <!-- UPDATED AT 2026-04-12 -->'
+  research_agent: 'Based on the following requirements documents, write a Functional
+    Specification Document (FSD).
+
+
+    {% if urs %}
+
+    User Requirement Specification (URS) Summary:
+
+    {{urs[:5000]}}{% if urs|length > 5000 %}...[truncated]{% endif %}
+
+    {% endif %}
+
+
+    {% if prd %}
+
+    Product Requirement Document (PRD) Summary:
+
+    {{prd[:5000]}}{% if prd|length > 5000 %}...[truncated]{% endif %}
+
+    {% endif %}
+
+
+    ---
+
+
+    # AINC-03-FSD Functional Specification Document
+
+
+    **Document ID**: AINC-03-FSD
+
+    **Version**: V1.0
+
+    **Date**: {{date}}
+
+    **Project Name**: {{project_name}}
+
+    **Document Status**: Draft
+
+
+    ## 1. System Overview
+
+
+    ### 1.1 System Objectives
+
+    Describe the core objectives and value the system aims to deliver.
+
+
+    ### 1.2 Scope
+
+    Define the system''s usage scope and boundaries.
+
+
+    ### 1.3 Terminology
+
+    List technical terms used in this document.
+
+
+    ## 2. System Architecture
+
+
+    ### 2.1 Overall Architecture
+
+    Describe the system''s overall architecture and components.
+
+
+    ### 2.2 Module Division
+
+    Divide the system into major modules and describe each module''s responsibilities.
+
+
+    | Module ID | Module Name | Responsibilities | Dependencies |
+
+    |-----------|-------------|------------------|--------------|
+
+    | MOD-01 | [Name] | [Responsibilities] | [Dependencies] |
+
+
+    ### 2.3 Technology Stack
+
+    Explain the main technologies and frameworks adopted.
+
+
+    ## 3. Detailed Functional Module Design
+
+
+    ### 3.1 [Module Name]
+
+
+    **Module Overview**: [Brief functional description]
+
+    **Class/Interface Design**: [Core classes and interfaces]
+
+    **Process Design**: [Key business processes]
+
+    **Error Handling**: [Error scenarios and handling methods]
+
+
+    #### 3.1.1 Feature 1
+
+
+    **Description**: [Detailed feature description]
+
+    **Input**: [Parameters and format]
+
+    **Output**: [Return values and format]
+
+    **Processing Logic**: [Detailed processing steps]
+
+    **Error Cases**: [Error scenarios and handling]
+
+
+    ## 4. Data Design
+
+
+    ### 4.1 Data Entity Design
+
+    Describe the structure of core data tables/entities.
+
+
+    ### 4.2 Data Dictionary
+
+    Define the meaning, type, and constraints of each field.
+
+
+    ### 4.3 Index Design
+
+    Explain indexes to be created and the rationale.
+
+
+    ## 5. Interface Design
+
+
+    ### 5.1 External Interfaces
+
+    Describe interface specifications with external systems.
+
+
+    ### 5.2 Internal Interfaces
+
+    Describe interface contracts between modules.
+
+
+    ### 5.3 API Specifications
+
+    Detailed REST API specifications.
+
+
+    ## 6. Business Processes
+
+
+    ### 6.1 Core Business Processes
+
+    Describe the flow of main business operations in text.
+
+
+    ### 6.2 Error Handling Flows
+
+    Describe error scenario handling processes.
+
+
+    ## 7. Performance and Security
+
+
+    ### 7.1 Performance Requirements
+
+    Response time, throughput, and other requirements.
+
+
+    ### 7.2 Security Design
+
+    Authentication, authorization, data security measures.
+
+
+    ## 8. Deployment Plan
+
+
+    ### 8.1 Deployment Architecture
+
+    Describe the deployment structure and topology.
+
+
+    ### 8.2 Environment Configuration
+
+    Configuration requirements for each environment.
+
+
+    **Document Completion Date**: {{date}}
+
+    {% if preparation_unit %}
+
+    **Document Preparation Unit**: {{preparation_unit}}
+
+    {% endif %}
+
+    '
+  tech_design_agent: 'Based on the following Functional Specification (FSD), write
+    a High Level Design Document (HLD).
+
+
+    {% if fsd %}
+
+    Functional Specification (FSD) Summary:
+
+    {{fsd[:6000]}}{% if fsd|length > 6000 %}...[truncated]{% endif %}
+
+    {% endif %}
+
+
+    {% if urs %}
+
+    User Requirement Specification (URS) Reference:
+
+    {{urs[:2000]}}{% if urs|length > 2000 %}...[truncated]{% endif %}
+
+    {% endif %}
+
+
+    ---
+
+
+    # AINC-04-HLD High Level Design Document
+
+
+    **Document ID**: AINC-04-HLD
+
+    **Version**: V1.0
+
+    **Date**: {{date}}
+
+    **Project Name**: {{project_name}}
+
+    **Document Status**: Draft
+
+
+    ## 1. Introduction
+
+
+    ### 1.1 Background
+
+    Project context and technical challenges being addressed.
+
+
+    ### 1.2 Scope
+
+    Applicability of this design document.
+
+
+    ### 1.3 Definitions and Abbreviations
+
+    Glossary of terms and abbreviations.
+
+
+    ## 2. Overall System Design
+
+
+    ### 2.1 Design Goals and Principles
+
+    Architecture design goals and principles to follow.
+
+
+    ### 2.2 Technical Architecture
+
+    Overall technical architecture and rationale for technology choices.
+
+
+    ### 2.3 System Layout
+
+    Deployment structure of frontend, backend, database, cache, message queue, and
+    other components.
+
+
+    ### 2.4 Module Responsibility Division
+
+    Responsibilities and boundaries of each major module.
+
+
+    | Module | Responsibilities | Technical Solution | Deployment |
+
+    |--------|------------------|--------------------| ------------|
+
+    | [Module1] | [Responsibilities] | [Solution] | [Deployment] |
+
+
+    ## 3. Technology Stack
+
+
+    ### 3.1 Backend Technologies
+
+    Programming language, framework, and key libraries.
+
+
+    ### 3.2 Frontend Technologies
+
+    Frontend framework and key technologies.
+
+
+    ### 3.3 Data Storage
+
+    Database types and caching solutions.
+
+
+    ### 3.4 Infrastructure
+
+    Cloud services, containers, CI/CD, etc.
+
+
+    ## 4. Core Module Design
+
+
+    ### 4.1 [Module Name] Module
+
+    **Design Rationale**: [Why this design]
+
+    **Technical Solution**: [Specific technical implementation]
+
+    **Key Points**: [Technical difficulties to watch out for]
+
+
+    ## 5. Database Design
+
+
+    ### 5.1 ER Diagram
+
+    Core entities and their relationships.
+
+
+    ### 5.2 Table Structure Design
+
+    Design of major data tables.
+
+
+    ### 5.3 Index Strategy
+
+    Index design and query optimization considerations.
+
+
+    ## 6. Interface Design
+
+
+    ### 6.1 Interface Overview
+
+    Interface design specifications (REST, etc.).
+
+
+    ### 6.2 Core Interface List
+
+    Brief description of major APIs.
+
+
+    ### 6.3 Interface Security
+
+    Authentication, authorization, data transmission security.
+
+
+    ## 7. Deployment Architecture
+
+
+    ### 7.1 Deployment Topology
+
+    Deployment structure for each environment.
+
+
+    ### 7.2 Operations Design
+
+    Monitoring, alerting, logging, and backup strategies.
+
+
+    ## 8. Risks and Mitigations
+
+
+    ### 8.1 Technical Risks
+
+    Potential technical risks and mitigation measures.
+
+
+    ### 8.2 Operations Risks
+
+    Potential operational risks and responses.
+
+
+    **Document Completion Date**: {{date}}
+
+    {% if preparation_unit %}
+
+    **Document Preparation Unit**: {{preparation_unit}}
+
+    {% endif %}
+
+    '

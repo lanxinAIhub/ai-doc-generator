@@ -1,0 +1,73 @@
+llm:
+  provider: "openai"
+  model: "gpt-4o"
+  temperature: 0.3
+  max_tokens: 4096
+  openai:
+    api_key_env: "OPENAI_API_KEY"
+    base_url: null
+  anthropic:
+    api_key_env: "ANTHROPIC_API_KEY"
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama3"
+  deepseek:
+    api_key_env: "DEEPSEEK_API_KEY"
+    base_url: "https://api.deepseek.com/v1"
+  alibaba:
+    api_key_env: "ALIBABA_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  zhipu:
+    api_key_env: "ZHIPU_API_KEY"
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+  custom:
+    api_key_env: "CUSTOM_API_KEY"
+    base_url: null
+
+rag:
+  embedding:
+    provider: "openai"
+    model: "text-embedding-3-small"
+  vector_store:
+    path: "./data/chroma"
+    collection: "knowledge_base"
+  chunking:
+    strategy: "recursive"
+    chunk_size: 1000
+    chunk_overlap: 200
+  retriever:
+    top_k: 5
+    score_threshold: 0.3
+
+agents:
+  temperature: 0.2
+  max_iterations: 3
+
+output:
+  format: "all"
+  output_dir: "./output"
+  markdown:
+    heading_style: "atx"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["*"]
+
+knowledge_sources: []
+
+prompts:
+  templates_dir: "config/prompts"
+  cache:
+    enabled: false
+    anthropic:
+      enabled: false
+      min_cacheable_chars: 1500
+    openai:
+      enabled: false
+  optimizer:
+    enabled: true
+    meta_provider: null
+    meta_model: null
+    auto_optimize: false
+    temperature: 0.2

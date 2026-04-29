@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(npm install:*)",
+      "Bash(netstat -ano)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(tasklist)",
+      "Bash(lsof -ti:8000)",
+      "Bash(xargs kill:*)",
+      "Bash(lsof -ti:5173)",
+      "Bash(pkill -f \"uvicorn\")",
+      "Bash(pkill -f \"vite\")",
+      "Bash(curl:*)",
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(python3:*)",
+      "Bash(taskkill //F //PID 165968)",
+      "Bash(taskkill //F //PID 166312)"
+    ]
+  }
+}

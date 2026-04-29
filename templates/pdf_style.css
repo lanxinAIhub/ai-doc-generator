@@ -1,0 +1,79 @@
+/* PDF Export Styles */
+@page {
+    size: A4;
+    margin: 2cm 2.5cm;
+    @bottom-center {
+        content: counter(page);
+        font-size: 9pt;
+        color: #9ca3af;
+    }
+}
+
+body {
+    font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #1f2937;
+}
+
+h1 {
+    font-size: 22pt;
+    color: #1e40af;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 0.3em;
+    margin-top: 1.5em;
+    page-break-after: avoid;
+}
+
+h2 {
+    font-size: 16pt;
+    color: #374151;
+    border-bottom: 1px solid #e5e7eb;
+    margin-top: 1.2em;
+    page-break-after: avoid;
+}
+
+h3 {
+    font-size: 13pt;
+    color: #4b5563;
+    page-break-after: avoid;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.8em 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+}
+
+th, td {
+    border: 1px solid #d1d5db;
+    padding: 0.4em 0.6em;
+}
+
+th {
+    background-color: #f3f4f6;
+    font-weight: 600;
+}
+
+pre {
+    background-color: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    padding: 0.8em;
+    font-size: 9pt;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+}
+
+code {
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    font-size: 9.5pt;
+}
+
+blockquote {
+    border-left: 3px solid #2563eb;
+    margin: 0.8em 0;
+    padding: 0.4em 1em;
+    background-color: #eff6ff;
+}
